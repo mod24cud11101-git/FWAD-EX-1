@@ -1,48 +1,71 @@
+# EX-01 – Developing a Simple Webserver
 
-EX-1 Developing a Simple Webserver
+## AIM
 
-Date:
+To develop a simple webserver to serve HTML pages and display the list of protocols in the TCP/IP Protocol Suite.
 
-AIM:
+## DESIGN STEPS
 
-To develop a simple webserver to serve html pages and display the Windows Specifications of your Laptop.
+1. Create the HTML content.
+2. Design the webserver workflow.
+3. Implement the webserver using Python.
+4. Import the necessary modules.
+5. Configure the HTTP request handler.
+6. Start an HTTP server on port 8000.
+7. Run the Python script.
+8. Serve the HTML page.
+9. Check the server for errors.
+10. Open the browser and navigate to `http://127.0.0.1:8000`.
 
-DESIGN STEPS:
+## PROGRAM
 
-Step 1:
-HTML content creation.
+### 1. webserver2.py
 
-Step 2:
-Design of webserver workflow.
+```python
+from http.server import HTTPServer, SimpleHTTPRequestHandler
+import os
 
-Step 3:
-Implementation using Python code.
+# Set the folder containing index.html
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
-Step 4:
-Import the necessary modules.
+# Create the web server
+server_address = ("", 8000)
+http_server = HTTPServer(
+    server_address,
+    SimpleHTTPRequestHandler
+)
 
-Step 5:
-Define a custom request handler.
+print("Web server started successfully!")
+print("Open http://localhost:8000 in your browser.")
+print("Press Ctrl+C to stop the server.")
 
-Step 6:
-Start an HTTP server on a specific port.
+try:
+    http_server.serve_forever()
+except KeyboardInterrupt:
+    print("\nWeb server stopped.")
+    http_server.server_close()
+```
 
-Step 7:
-Run the Python script to serve web pages.
+### 2. index.html
 
-Step 8:
-Serve the HTML pages.
+The HTML page displays student details, an introduction to TCP/IP and its four layers with their protocols.
 
-Step 9:
-Start the server script and check for errors.
+### 3. Execution Command
 
-Step 10:
-Open a browser and navigate to http://127.0.0.1:8000 (or the assigned port).
+```bash
+python webserver2.py
+```
 
-PROGRAM:
+## OUTPUT
 
-OUTPUT:
+### Screenshot 1 – TCP/IP Protocol Suite
 
-RESULT:
+![TCP/IP Protocol Suite - Screenshot 1](output/output1.png)
 
-The program for implementing simple webserver is executed successfully.
+### Screenshot 2 – TCP/IP Protocol Layers
+
+![TCP/IP Protocol Suite - Screenshot 2](output/output2.png)
+
+## RESULT
+
+Thus, the program for implementing a Simple Webserver to serve HTML pages and display the TCP/IP Protocol Suite was executed successfully.
